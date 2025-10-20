@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Financial Globalization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .quiz-container {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .answer-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            text-align: left;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: #fff;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .answer-btn:hover:not(:disabled) {
+            background-color: #f9fafb;
+            border-color: #6b7280;
+        }
+        .answer-btn:disabled {
+            cursor: not-allowed;
+        }
+        .correct {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="quiz-container">
+        <div id="quiz-header">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Financial Globalization Quiz</h1>
+            <p class="text-gray-600">Test your knowledge of core concepts for business leaders.</p>
+            <div class="h-1 w-full bg-gray-200 rounded-full mt-4">
+                <div id="progress-bar" class="h-1 bg-blue-600 rounded-full" style="width: 0%;"></div>
+            </div>
+            <p id="progress-text" class="text-sm text-gray-500 text-right mt-1">Question 0/10</p>
+        </div>
+        
+        <div id="quiz-body" class="mt-6">
+            <div id="question-container">
+                <!-- Question and answers will be loaded here -->
+            </div>
+            <div id="feedback-container" class="mt-4 text-sm p-4 rounded-lg bg-gray-50 border border-gray-200" style="display: none;">
+                <!-- Rationale will be shown here -->
+            </div>
+            <button id="next-btn" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md mt-6 hover:bg-blue-700 transition-colors" style="display: none;">
+                Next Question
+            </button>
+        </div>
+
+        <div id="results-container" class="text-center" style="display: none;">
+            <h2 class="text-3xl font-bold text-gray-800">Quiz Complete!</h2>
+            <p class="text-xl text-gray-600 mt-4">Your final score is:</p>
+            <p id="score-text" class="text-5xl font-extrabold text-blue-600 my-4">0 / 10</p>
+            <button id="restart-btn" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-md mt-6 hover:bg-blue-700 transition-colors">
+                Restart Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "A manufacturing company plans to sign a 5-year supply contract with a provider in a country with high currency volatility. Which exchange rate system in that country would offer the most stability for the company's financial planning?",
+                answers: [
+                    { text: "A floating exchange rate system, as it adjusts to market conditions.", correct: false, rationale: "A floating system reflects market value but introduces high volatility, which complicates long-term planning." },
+                    { text: "A fixed or pegged exchange rate system, as it reduces uncertainty about the currency's value.", correct: true, rationale: "This system is designed to provide predictability and stability in the currency's value, which is ideal for long-term contracts." },
+                    { text: "A mixed or managed float system, because it allows for central bank intervention.", correct: false, rationale: "Although the central bank can intervene to smooth fluctuations, this system still has an inherent degree of volatility." },
+                    { text: "Not relying on any system and using cryptocurrencies for the contract.", correct: false, rationale: "Cryptocurrencies are known for their extreme volatility, making them unsuitable for ensuring financial stability in a long-term contract." }
+                ]
+            },
+            {
+                question: "From a business perspective, what is the main benefit of the IMF's 'Economic Surveillance' function?",
+                answers: [
+                    { text: "It provides direct loans to companies for international expansion.", correct: false, rationale: "The IMF lends to member countries to correct balance of payments problems, not directly to private companies." },
+                    { text: "It offers reliable data and analysis to assess country risk before an investment.", correct: true, rationale: "IMF reports (like Article IV consultations) are a key source of objective information for companies to make Foreign Direct Investment (FDI) decisions." },
+                    { text: "It sets the interest rates for global corporate credit markets.", correct: false, rationale: "Interest rates are set by individual countries' central banks, not by the IMF." },
+                    { text: "It ensures that all world currencies maintain a stable value.", correct: false, rationale: "The IMF promotes stability but cannot guarantee a fixed value for currencies, especially in floating regimes." }
+                ]
+            },
+            {
+                question: "A country experiences a massive and rapid inflow of foreign capital, primarily directed at its stock market. What is the main risk for a multinational company operating there?",
+                answers: [
+                    { text: "That the capital will be invested in local competitors, making them stronger.", correct: false, rationale: "While a possibility, the larger systemic risk affects the entire economy, not just direct competition." },
+                    { text: "That the capital inflow can exit just as quickly, causing severe currency and market instability.", correct: true, rationale: "This type of portfolio investment (dubbed 'hot money') is very volatile, and its sudden exit can trigger a currency crisis." },
+                    { text: "That foreign direct investment (FDI) will decrease as a result.", correct: false, rationale: "A large portfolio inflow does not necessarily cause a decrease in FDI; they are different kinds of flows." },
+                    { text: "That it will cause hyperinflation in the local economy.", correct: false, rationale: "While large capital inflows can contribute to inflation, hyperinflation is an extreme and less direct risk compared to the immediate threat of capital flight." }
+                ]
+            },
+            {
+                question: "What does the term 'contagion effect' refer to in the context of financial crises?",
+                answers: [
+                    { text: "The spread of false news in financial markets.", correct: false, rationale: "False news can influence markets, but the 'contagion effect' refers to the transmission of actual economic crises." },
+                    { text: "The way a crisis in one country can spread rapidly to others due to financial interconnectedness.", correct: true, rationale: "Financial globalization means that problems in one market can be transmitted to others through banking and investment linkages." },
+                    { text: "The increase in risk aversion among individual investors.", correct: false, rationale: "Increased risk aversion is a consequence of contagion, but it doesn't define the spreading mechanism itself." },
+                    { text: "The adoption of poor economic policies by imitating other countries.", correct: false, rationale: "While policy imitation can occur, contagion refers to the transmission of economic shocks through the financial system." }
+                ]
+            },
+            {
+                question: "The Basel III accords, promoted by the BIS, require banks to hold more capital. What is the most direct consequence of this regulation for a large corporation seeking a loan?",
+                answers: [
+                    { text: "The cost of credit could increase, and it might be harder to obtain large loans.", correct: true, rationale: "By requiring banks to hold more capital in reserve, the regulation can make lending more expensive for them, a cost often passed on to corporate clients." },
+                    { text: "Interest rates on corporate deposits will increase significantly.", correct: false, rationale: "The regulation is focused on capital requirements for lending, not directly on the interest rates banks offer for deposits." },
+                    { text: "Companies will be able to access loans with fewer requirements and collateral.", correct: false, rationale: "On the contrary, having to be more prudent, banks are likely to demand stricter requirements, not fewer." },
+                    { text: "The regulation has no effect on corporate clients, only on banks.", correct: false, rationale: "Banking regulations have a direct impact on the real economy by affecting the availability and cost of credit for businesses." }
+                ]
+            },
+            {
+                question: "A tech company wants to list on several international stock exchanges to attract global investors. The work of which international institution greatly simplifies this process by standardizing financial reporting?",
+                answers: [
+                    { text: "The World Bank.", correct: false, rationale: "The World Bank focuses on development and poverty reduction, not on securities market regulation." },
+                    { text: "The International Monetary Fund (IMF).", correct: false, rationale: "The IMF focuses on the stability of the international monetary system, not on stock market standards." },
+                    { text: "The International Organization of Securities Commissions (IOSCO).", correct: true, rationale: "IOSCO works to harmonize securities market regulations, including financial reporting standards (like IFRS), which facilitates cross-listing on multiple exchanges." },
+                    { text: "The Bank for International Settlements (BIS).", correct: false, rationale: "The BIS focuses on banking regulation and cooperation between central banks, not on securities markets." }
+                ]
+            },
+            {
+                question: "A company is expanding into an emerging market. What type of capital flow would its investment in building a new production plant represent?",
+                answers: [
+                    { text: "Portfolio Investment.", correct: false, rationale: "Portfolio investment refers to the purchase of financial assets like stocks or bonds, not the creation of physical assets." },
+                    { text: "Foreign Direct Investment (FDI).", correct: true, rationale: "FDI involves a long-term investment with a lasting interest and control over an asset abroad, such as a factory." },
+                    { text: "Other Investment.", correct: false, rationale: "This category includes trade credits and loans, but the specific term for building a plant is FDI." },
+                    { text: "Speculative capital ('hot money').", correct: false, rationale: "'Hot money' refers to very short-term portfolio flows, whereas a plant is a long-term investment." }
+                ]
+            },
+            {
+                question: "Under a purely floating exchange rate system, what primarily determines a currency's value?",
+                answers: [
+                    { text: "The central bank's gold reserves.", correct: false, rationale: "Gold reserves were the basis of the gold standard, a fixed exchange rate system that is no longer in widespread use." },
+                    { text: "The daily decision of the government or central bank.", correct: false, rationale: "In a managed float system, there is intervention, but in a purely floating system, there is no direct intervention to set the price." },
+                    { text: "An international agreement between major trading partners.", correct: false, rationale: "Agreements to fix exchange rates are characteristic of systems like Bretton Woods, not a pure float system." },
+                    { text: "The supply and demand for the currency in the foreign exchange market.", correct: true, rationale: "In a free-floating system, the currency's value is determined by market forces, just like the price of any other good." }
+                ]
+            },
+            {
+                question: "A construction company is looking for opportunities in large-scale infrastructure projects (dams, roads) in Southeast Asia. Which institution would be a primary source of financing and partnership for such projects?",
+                answers: [
+                    { text: "The African Development Bank (AfDB).", correct: false, rationale: "As its name implies, this institution focuses on financing development projects in Africa, not Asia." },
+                    { text: "The Asian Development Bank (ADB).", correct: true, rationale: "This regional development bank's primary mission is to finance projects that promote economic growth and cooperation in the Asia-Pacific region." },
+                    { text: "The Organisation for Economic Co-operation and Development (OECD).", correct: false, rationale: "The OECD is a policy forum and think tank for developed countries; it is not a financing institution for infrastructure projects." },
+                    { text: "The Bank for International Settlements (BIS).", correct: false, rationale: "The BIS is the bank for central banks and focuses on global financial stability, not financing infrastructure projects." }
+                ]
+            },
+            {
+                question: "What is a common first step in the 'domino effect' of a modern financial crisis?",
+                answers: [
+                    { text: "A sovereign debt crisis.", correct: false, rationale: "A sovereign debt crisis is often a consequence of earlier stages, such as a banking crisis that the government has to bail out, not the starting point." },
+                    { text: "An intervention by the International Monetary Fund.", correct: false, rationale: "An IMF intervention is a response to an ongoing crisis, not the initial cause." },
+                    { text: "An asset bubble (e.g., in the real estate or stock market).", correct: true, rationale: "Many crises begin with an unsustainable run-up in the prices of certain assets, the subsequent collapse of which triggers the rest of the problems." },
+                    { text: "The bankruptcy of a central bank.", correct: false, rationale: "The bankruptcy of a central bank is an extremely rare event and would be the result of a total economic catastrophe, not the start of a typical crisis." }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionContainer = document.getElementById('question-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const resultsContainer = document.getElementById('results-container');
+        const quizBody = document.getElementById('quiz-body');
+        const scoreText = document.getElementById('score-text');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            resultsContainer.style.display = 'none';
+            quizBody.style.display = 'block';
+            nextBtn.style.display = 'none';
+            feedbackContainer.style.display = 'none';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            feedbackContainer.style.display = 'none';
+            nextBtn.style.display = 'none';
+            
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionContainer.innerHTML = `
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">${currentQuestion.question}</h2>
+                <div id="answer-buttons">
+                    ${currentQuestion.answers.map((answer, index) => `
+                        <button class="answer-btn" data-correct="${answer.correct}" data-rationale="${answer.rationale}">
+                            ${answer.text}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            
+            updateProgress();
+
+            document.querySelectorAll('.answer-btn').forEach(button => {
+                button.addEventListener('click', selectAnswer);
+            });
+        }
+        
+        function selectAnswer(e) {
+            const selectedBtn = e.target;
+            const isCorrect = selectedBtn.dataset.correct === 'true';
+            const rationale = selectedBtn.dataset.rationale;
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.add('correct');
+            } else {
+                selectedBtn.classList.add('incorrect');
+            }
+            
+            feedbackContainer.innerHTML = `<span class="font-bold">Rationale:</span> ${rationale}`;
+            feedbackContainer.style.display = 'block';
+
+            Array.from(document.getElementById('answer-buttons').children).forEach(button => {
+                if (button.dataset.correct === 'true') {
+                    button.classList.add('correct');
+                }
+                button.disabled = true;
+            });
+
+            nextBtn.style.display = 'block';
+        }
+
+        function showResults() {
+            quizBody.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            scoreText.textContent = `${score} / ${quizData.length}`;
+        }
+        
+        function updateProgress() {
+            progressText.textContent = `Question ${currentQuestionIndex + 1}/${quizData.length}`;
+            const progressPercentage = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+        
+        restartBtn.addEventListener('click', startQuiz);
+
+        // Initial load
+        startQuiz();
+    </script>
+</body>
+</html>
